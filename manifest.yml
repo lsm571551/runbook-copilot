@@ -1,0 +1,180 @@
+app:
+  id: ari:cloud:ecosystem::app/3b7f39cb-8368-4af9-9127-cc3ecf53b15b
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  rovo:
+    tag: runbook
+    description: Answer on-call questions from Confluence runbooks with verified citations
+    keywords:
+      - runbook
+      - on-call
+      - incident
+      - citation
+
+permissions:
+  scopes:
+    # Confluence Cloud v2 (pages, spaces) needs the granular scopes; the legacy
+    # read:confluence-content.* scopes do not authorise /wiki/api/v2 endpoints.
+    - read:page:confluence
+    - read:space:confluence
+    - search:confluence
+    - write:page:confluence
+    - read:jira-work
+  external:
+    fetch:
+      backend: []
+
+modules:
+  jira:issuePanel:
+    - key: runbook-panel
+      resource: main
+      resolver:
+        function: panelResolver
+      render: native
+      title: Runbook Copilot
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  function:
+    - key: panelResolver
+      handler: resolvers/index.handler
+    - key: searchRunbooksFn
+      handler: index.searchRunbooks
+    - key: getRunbookSectionFn
+      handler: index.getRunbookSection
+    - key: verifyQuoteFn
+      handler: index.verifyQuote
+    - key: proposeRunbookStubFn
+      handler: index.proposeRunbookStub
+
+  action:
+    - key: search-runbooks
+      name: Search runbooks
+      function: searchRunbooksFn
+      actionVerb: GET
+      description: >-
+        Find runbook (SOP) sections that match an operational question. Returns
+        ranked candidates with page id, title, version and the terms that
+        matched.
+      inputs:
+        query:
+          title: Query
+          type: string
+          required: true
+          description: What the user is asking about, in their own words.
+        spaceKey:
+          title: Space key
+          type: string
+          required: false
+          description: Confluence space that holds the runbooks. Defaults to OPS.
+
+    - key: get-runbook-section
+      name: Get runbook section
+      function: getRunbookSectionFn
+      actionVerb: GET
+      description: >-
+        Return the exact text and page version of one heading inside a runbook
+        page, plus the list of headings that page has. Read this before quoting
+        anything.
+      inputs:
+        pageId:
+          title: Page id
+          type: string
+          required: true
+          description: Confluence page id, as returned by search-runbooks.
+        heading:
+          title: Heading
+          type: string
+          required: true
+          description: Heading text or full heading path inside that page.
+
+    - key: verify-quote
+      name: Verify quote
+      function: verifyQuoteFn
+      actionVerb: GET
+      description: >-
+        Check that a quoted sentence exists in the current version of a runbook
+        section and return the page's own wording. A citation that returns
+        verified false must not be shown.
+      inputs:
+        pageId:
+          title: Page id
+          type: string
+          required: true
+          description: Confluence page id.
+        heading:
+          title: Heading
+          type: string
+          required: true
+          description: Heading text or heading path the quote was copied from.
+        quote:
+          title: Quote
+          type: string
+          required: true
+          description: One sentence copied from the section, at most 240 characters.
+
+    - key: propose-runbook-stub
+      name: Propose runbook stub
+      function: proposeRunbookStubFn
+      actionVerb: CREATE
+      description: >-
+        Create a draft page in the runbook space that records a question no
+        runbook answers. It contains no procedure; the owning team writes that.
+        Call it only after the user confirms.
+      inputs:
+        title:
+          title: Title
+          type: string
+          required: true
+          description: Short title for the missing runbook.
+        context:
+          title: Context
+          type: string
+          required: true
+          description: The question that was asked and what is missing.
+        spaceKey:
+          title: Space key
+          type: string
+          required: false
+          description: Confluence space to create the draft in. Defaults to OPS.
+
+  rovo:skill:
+    - key: runbook-answerer
+      source:
+        dir: skills/runbook-answerer
+      dependencies:
+        tools:
+          - search-runbooks
+          - get-runbook-section
+          - verify-quote
+
+  rovo:agent:
+    - key: runbook-copilot
+      name: Runbook Copilot
+      description: Answers on-call questions from the team runbooks, with verified
+        citations.
+      prompt: resource:agent-resource;prompts/agent-prompt.txt
+      conversationStarters:
+        - What does our runbook say about payment webhook 500s?
+        - Do we have a procedure for reversing a settlement?
+        - Which runbook covers certificate rotation?
+      skills:
+        - runbook-answerer
+
+  rovo:mcp:
+    - key: runbook-mcp
+      name: Runbook MCP
+      tools:
+        - search-runbooks
+        - get-runbook-section
+        - verify-quote
+
+resources:
+  # UI Kit panel, pre-built with `npm run build:uikit` (see forge/native-ui.webpack.config.mjs).
+  # `manual@2026` ships static/frontend as-is instead of bundling it inside `forge deploy`.
+  - key: main
+    path: static/frontend
+    bundler: manual@2026
+  - key: agent-resource
+    path: resource/agent

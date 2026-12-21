@@ -1,0 +1,65 @@
+{
+  "space": "OPS",
+  "pages": [
+    {
+      "file": "rb-01-payment-webhook-500.md",
+      "pageId": "1001",
+      "title": "Payments: webhook 500s (RB-01)",
+      "keywords": "웹훅, 결제, 에러, 실패, 재전송"
+    },
+    {
+      "file": "rb-02-db-pool-exhaustion.md",
+      "pageId": "1002",
+      "title": "Database: connection pool exhaustion (RB-02)",
+      "keywords": "데이터베이스, 커넥션, 장애, 느림"
+    },
+    {
+      "file": "rb-03-deploy-rollback.md",
+      "pageId": "1003",
+      "title": "Deploys: rolling back a release (RB-03)",
+      "keywords": "배포, 롤백, 되돌리기, 에러율"
+    },
+    {
+      "file": "rb-04-api-latency-rate-limit.md",
+      "pageId": "1004",
+      "title": "API: latency and rate-limit breaches (RB-04)",
+      "keywords": "지연, 레이턴시, 속도, 요청 제한, 과부하"
+    },
+    {
+      "file": "rb-05-tls-cert-rotation.md",
+      "pageId": "1005",
+      "title": "Security: TLS certificate rotation (RB-05)",
+      "keywords": "인증서, 만료, 갱신, 보안"
+    },
+    {
+      "file": "rb-06-queue-backlog.md",
+      "pageId": "1006",
+      "title": "Queues: consumer backlog (RB-06)",
+      "keywords": "큐, 대기열, 적체, 소비자, 밀림"
+    },
+    {
+      "file": "rb-09-payment-settlement-batch.md",
+      "pageId": "1007",
+      "title": "Payments: daily settlement batch (RB-09)",
+      "keywords": "정산, 배치, 지급, 재실행, 환불"
+    },
+    {
+      "file": "rb-13-search-index-rebuild.md",
+      "pageId": "1008",
+      "title": "Search: index rebuild (RB-13)",
+      "keywords": "검색, 색인, 인덱스, 재색인"
+    },
+    {
+      "file": "rb-15-feature-flag-kill-switch.md",
+      "pageId": "1009",
+      "title": "Release: feature flag kill switch (RB-15)",
+      "keywords": "피처 플래그, 기능 차단, 스위치, 비활성화"
+    },
+    {
+      "file": "rb-20-oncall-handoff.md",
+      "pageId": "1010",
+      "title": "On-call: handoff checklist (RB-20)",
+      "keywords": "인수인계, 교대, 온콜, 체크리스트"
+    }
+  ]
+}

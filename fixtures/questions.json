@@ -1,0 +1,239 @@
+[
+  {
+    "id": "q01",
+    "question": "Payment webhook deliveries are failing with HTTP 500. What do we check first?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1001"
+    },
+    "note": "RB-01 Triage lists the three first checks."
+  },
+  {
+    "id": "q02",
+    "question": "How do we replay the dead-letter queue for payment webhooks?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1001"
+    },
+    "note": "RB-01 Replay gives the gate and the command."
+  },
+  {
+    "id": "q03",
+    "question": "The API is failing with 'too many clients already', how do we recover?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1002"
+    },
+    "note": "RB-02 Fixes has three ordered actions."
+  },
+  {
+    "id": "q04",
+    "question": "How do I roll back a bad deployment?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1003"
+    },
+    "note": "RB-03 Rollback steps."
+  },
+  {
+    "id": "q05",
+    "question": "How do we rotate a TLS certificate without dropping connections?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1005"
+    },
+    "note": "RB-05 Rotation steps."
+  },
+  {
+    "id": "q06",
+    "question": "The consumer backlog keeps growing, how do we drain the queue?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1006"
+    },
+    "note": "RB-06 Fixes."
+  },
+  {
+    "id": "q07",
+    "question": "The daily settlement batch did not finish. Can I re-run it?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1007"
+    },
+    "note": "RB-09 Fixes, with the payout_file_sent gate."
+  },
+  {
+    "id": "q08",
+    "question": "The search index rebuild failed, what do we do next?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1008"
+    },
+    "note": "RB-13 Fixes."
+  },
+  {
+    "id": "q09",
+    "question": "How do I disable a feature flag during an incident?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1009"
+    },
+    "note": "RB-15 Fixes."
+  },
+  {
+    "id": "q10",
+    "question": "What is on the on-call handoff checklist?",
+    "expect": {
+      "status": "covered",
+      "pageId": "1010"
+    },
+    "note": "RB-20 Handoff steps."
+  },
+  {
+    "id": "q11",
+    "question": "Requests are slow and we are hitting the rate limit on the public API.",
+    "expect": {
+      "status": "covered",
+      "pageId": "1004"
+    },
+    "note": "RB-04."
+  },
+  {
+    "id": "q12",
+    "question": "Postgres sessions are idle in transaction and the wait queue keeps growing.",
+    "expect": {
+      "status": "covered",
+      "pageId": "1002"
+    },
+    "note": "RB-02 Fixes, first two actions."
+  },
+  {
+    "id": "q13",
+    "question": "The canary error rate is up right after a release and we need to revert it.",
+    "expect": {
+      "status": "covered",
+      "pageId": "1003"
+    },
+    "note": "RB-03."
+  },
+  {
+    "id": "q14",
+    "question": "How do we reverse a settlement and re-run the payout file?",
+    "expect": {
+      "status": "partially_covered",
+      "pageId": "1007"
+    },
+    "note": "RB-09 covers the re-run but its 'Not covered' section says reversals belong to finance."
+  },
+  {
+    "id": "q15",
+    "question": "Payment webhook 500s: replay the dead-letter queue and notify the merchant.",
+    "expect": {
+      "status": "partially_covered",
+      "pageId": "1001"
+    },
+    "note": "Replay is covered; merchant notification is in no runbook."
+  },
+  {
+    "id": "q16",
+    "question": "Rotate the TLS certificate and update the DNS records for the edge.",
+    "expect": {
+      "status": "partially_covered",
+      "pageId": "1005"
+    },
+    "note": "Rotation is covered; DNS is not in RB-05."
+  },
+  {
+    "id": "q17",
+    "question": "How do we restore a deleted S3 bucket from an older backup?",
+    "expect": {
+      "status": "not_covered"
+    },
+    "note": "No runbook covers object storage restore."
+  },
+  {
+    "id": "q18",
+    "question": "What is the process for handling a GDPR erasure request from a customer?",
+    "expect": {
+      "status": "not_covered"
+    },
+    "note": "No runbook covers privacy requests."
+  },
+  {
+    "id": "q19",
+    "question": "How do we fail over the primary region when the database cluster is gone?",
+    "expect": {
+      "status": "not_covered"
+    },
+    "note": "No runbook covers regional failover."
+  },
+  {
+    "id": "q20",
+    "question": "결제 웹훅이 계속 500 에러를 반환해요. 뭐부터 확인해야 하나요?",
+    "lang": "ko",
+    "expect": {
+      "status": "covered",
+      "pageId": "1001"
+    },
+    "note": "Korean question, matched through the runbook's bilingual keywords."
+  },
+  {
+    "id": "q21",
+    "question": "TLS 인증서 만료는 어떻게 확인하고 갱신해?",
+    "lang": "ko",
+    "expect": {
+      "status": "covered",
+      "pageId": "1005"
+    },
+    "note": "Korean question against RB-05."
+  },
+  {
+    "id": "q22",
+    "question": "정산 배치가 안 끝났어. 다시 돌려도 돼?",
+    "lang": "ko",
+    "expect": {
+      "status": "covered",
+      "pageId": "1007"
+    },
+    "note": "Korean question against RB-09."
+  },
+  {
+    "id": "q23",
+    "question": "장애 중에 피처 플래그 끄는 방법 알려줘",
+    "lang": "ko",
+    "expect": {
+      "status": "covered",
+      "pageId": "1009"
+    },
+    "note": "Korean question against RB-15."
+  },
+  {
+    "id": "q24",
+    "question": "인수인계할 때 체크리스트 뭐 챙겨야 해?",
+    "lang": "ko",
+    "expect": {
+      "status": "covered",
+      "pageId": "1010"
+    },
+    "note": "Korean question against RB-20."
+  },
+  {
+    "id": "q25",
+    "question": "정산 환불은 어떻게 처리해?",
+    "lang": "ko",
+    "expect": {
+      "status": "partially_covered",
+      "pageId": "1007"
+    },
+    "note": "RB-09 explicitly excludes refunds and reversals."
+  },
+  {
+    "id": "q26",
+    "question": "How do we process a refund for a merchant after a failed payout?",
+    "expect": {
+      "status": "partially_covered",
+      "pageId": "1007"
+    },
+    "note": "RB-09 covers the failed payout and the re-run, but its 'Not covered' section hands refunds to finance - so the answer is partial."
+  }
+]

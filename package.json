@@ -1,0 +1,40 @@
+{
+  "name": "runbook-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Answers on-call questions from Confluence runbooks with verified citations.",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "eval": "node tools/evaluate.mjs",
+    "seed:check": "node scripts/seed-confluence.mjs --dry-run",
+    "validate:manifest": "node tools/validate-manifest.mjs",
+    "check": "npm run validate:manifest && npm test && npm run eval",
+    "build:uikit": "webpack --config forge/native-ui.webpack.config.mjs"
+  },
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.19",
+    "@babel/parser": "^7.29.19",
+    "@babel/plugin-transform-class-properties": "^8.1.5",
+    "@babel/plugin-transform-class-static-block": "^8.1.5",
+    "@babel/plugin-transform-numeric-separator": "^8.1.5",
+    "@babel/plugin-transform-optional-chaining": "^8.1.5",
+    "@babel/plugin-transform-react-jsx": "^8.1.5",
+    "@forge/manifest": "^13.10.0",
+    "ajv": "^8.20.0",
+    "babel-loader": "^10.1.1",
+    "html-webpack-plugin": "^5.6.8",
+    "js-yaml": "^4.1.0",
+    "webpack": "^5.109.2",
+    "webpack-cli": "^6.0.1"
+  }
+}
